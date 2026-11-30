@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiApp.ViewModels"
+             x:Class="MauiApp.Views.MainPage"
+             x:DataType="vm:MainViewModel"
+             Title="Convertidor de Temperatura">
+
+    <Grid Padding="20" RowSpacing="20" RowDefinitions="Auto,*">
+        <Grid Grid.Row="0" RowSpacing="12" ColumnSpacing="10"
+              RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,Auto,*">
+            <Border Grid.Row="0" Grid.ColumnSpan="3" StrokeShape="RoundRectangle 12" Padding="12,4">
+                <Entry Placeholder="Ingresa la temperatura"
+                       Keyboard="Numeric"
+                       FontSize="22"
+                       Text="{Binding TemperaturaEntrada}" />
+            </Border>
+            <Label Grid.Row="1" Grid.Column="0" Text="Unidad actual:" FontSize="14" TextColor="Gray" />
+            <Label Grid.Row="1" Grid.Column="2" Text="Convertir a:" FontSize="14" TextColor="Gray" />
+            <Picker Grid.Row="2" Grid.Column="0"
+                    ItemsSource="{Binding Unidades}"
+                    SelectedItem="{Binding UnidadOrigen}" />
+            <Button Grid.Row="2" Grid.Column="1"
+                    Text="⇄"
+                    Command="{Binding IntercambiarCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="#FF0B8DFF"
+                    FontSize="20"
+                    Padding="8,0" />
+            <Picker Grid.Row="2" Grid.Column="2"
+                    ItemsSource="{Binding Unidades}"
+                    SelectedItem="{Binding UnidadDestino}" />
+        </Grid>
+        <Grid Grid.Row="1" RowSpacing="16" ColumnSpacing="12"
+              RowDefinitions="Auto,*" ColumnDefinitions="*,Auto">
+            <Button Grid.Row="0" Grid.Column="0"
+                    Text="Convertir"
+                    Command="{Binding ConvertirCommand}"
+                    BackgroundColor="#FF0B8DFF"
+                    TextColor="White"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    HeightRequest="52"
+                    CornerRadius="12" />
+            <Button Grid.Row="0" Grid.Column="1"
+                    Text="C"
+                    Command="{Binding LimpiarCommand}"
+                    BackgroundColor="#E0E0E0"
+                    TextColor="Black"
+                    FontSize="20"
+                    WidthRequest="60"
+                    HeightRequest="52"
+                    CornerRadius="12" />
+            <Border Grid.Row="1" Grid.ColumnSpan="2"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="20"
+                    VerticalOptions="Start">
+                <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                    <Label Text="{Binding Expresion}"
+                           FontSize="18"
+                           TextColor="Black"
+                           HorizontalTextAlignment="Center" />
+                    <Label Text="{Binding Resultado}"
+                           FontSize="44"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>
